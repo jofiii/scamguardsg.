@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScamGuard SG — Age-Personalised Scam Awareness</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --deep: #071428;
+    --gold: #D4A839;
+    --gold-light: #F0C95A;
+    --teen: #FF5C7A;
+    --adult: #2EC4B6;
+    --senior: #7B68EE;
+    --white: #F8F5EE;
+    --muted: rgba(248,245,238,0.55);
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(212,168,57,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(7,20,40,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .logo-shield {
+    width: 32px; height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .logo-shield::after {
+    content: '✓';
+    color: var(--deep);
+    font-size: 0.85rem;
+    font-weight: 900;
+    position: absolute;
+  }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--deep) !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 2rem;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: scale(1.04) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 7rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 20% 50%, rgba(212,168,57,0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 30%, rgba(46,196,182,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 60% 80%, rgba(123,104,238,0.07) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(212,168,57,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,57,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 820px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(212,168,57,0.12);
+    border: 1px solid rgba(212,168,57,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 1.15rem; line-height: 1.7;
+    color: var(--muted); max-width: 580px; margin: 0 auto 2.5rem;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep); padding: 0.9rem 2.2rem;
+    border-radius: 2rem; font-weight: 700; font-size: 1rem;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(212,168,57,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(212,168,57,0.45); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 0.9rem 2.2rem; border-radius: 2rem; font-weight: 600;
+    border: 1px solid rgba(248,245,238,0.25); cursor: pointer;
+    text-decoration: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+
+  /* stats bar */
+  .stats-bar {
+    display: flex; gap: 3rem; justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 4rem; padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* ─── ZONES ─── */
+  section { padding: 6rem 2rem; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 540px; }
+
+  .zones-header { text-align: center; margin-bottom: 4rem; }
+  .zones-header .section-sub { margin: 0 auto; }
+
+  .zones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .zone-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .zone-card:hover { transform: translateY(-6px); }
+  .zone-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+  .zone-card.teen::before { background: linear-gradient(90deg, var(--teen), #FF8FA3); }
+  .zone-card.teen:hover { box-shadow: 0 20px 60px rgba(255,92,122,0.2); border-color: rgba(255,92,122,0.35); }
+  .zone-card.adult::before { background: linear-gradient(90deg, var(--adult), #7EE8E0); }
+  .zone-card.adult:hover { box-shadow: 0 20px 60px rgba(46,196,182,0.2); border-color: rgba(46,196,182,0.35); }
+  .zone-card.senior::before { background: linear-gradient(90deg, var(--senior), #B8AAFF); }
+  .zone-card.senior:hover { box-shadow: 0 20px 60px rgba(123,104,238,0.2); border-color: rgba(123,104,238,0.35); }
+
+  .zone-glow {
+    position: absolute; top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%; opacity: 0.08;
+    filter: blur(30px);
+  }
+  .teen .zone-glow { background: var(--teen); }
+  .adult .zone-glow { background: var(--adult); }
+  .senior .zone-glow { background: var(--senior); }
+
+  .zone-icon {
+    width: 56px; height: 56px; border-radius: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 1.5rem;
+  }
+  .teen .zone-icon { background: rgba(255,92,122,0.15); }
+  .adult .zone-icon { background: rgba(46,196,182,0.15); }
+  .senior .zone-icon { background: rgba(123,104,238,0.15); }
+
+  .zone-age {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .teen .zone-age { color: var(--teen); }
+  .adult .zone-age { color: var(--adult); }
+  .senior .zone-age { color: var(--senior); }
+
+  .zone-card h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700;
+    margin-bottom: 0.8rem; letter-spacing: -0.01em;
+  }
+  .zone-card p { color: var(--muted); font-size: 0.93rem; line-height: 1.65; margin-bottom: 1.5rem; }
+
+  .zone-features { list-style: none; margin-bottom: 2rem; }
+  .zone-features li {
+    font-size: 0.85rem; color: var(--muted); padding: 0.35rem 0;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .zone-features li::before {
+    content: '→';
+    font-size: 0.75rem; flex-shrink: 0;
+  }
+  .teen .zone-features li::before { color: var(--teen); }
+  .adult .zone-features li::before { color: var(--adult); }
+  .senior .zone-features li::before { color: var(--senior); }
+
+  .zone-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.65rem 1.4rem; border-radius: 2rem;
+    font-size: 0.88rem; font-weight: 600; text-decoration: none;
+    border: 1px solid; transition: all 0.2s; cursor: pointer;
+  }
+  .teen .zone-btn { color: var(--teen); border-color: rgba(255,92,122,0.4); }
+  .teen .zone-btn:hover { background: rgba(255,92,122,0.12); }
+  .adult .zone-btn { color: var(--adult); border-color: rgba(46,196,182,0.4); }
+  .adult .zone-btn:hover { background: rgba(46,196,182,0.12); }
+  .senior .zone-btn { color: var(--senior); border-color: rgba(123,104,238,0.4); }
+  .senior .zone-btn:hover { background: rgba(123,104,238,0.12); }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section {
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .how-inner { max-width: 1100px; margin: 0 auto; }
+  .how-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .steps { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .step {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep); font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 0.95rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-content h4 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .step-content p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+  /* mock screen */
+  .mock-screen {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem; padding: 2rem;
+    position: relative;
+  }
+  .mock-bar {
+    display: flex; gap: 0.5rem; margin-bottom: 1.5rem;
+  }
+  .mock-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .mock-dot:nth-child(1) { background: #FF5F56; }
+  .mock-dot:nth-child(2) { background: #FFBD2E; }
+  .mock-dot:nth-child(3) { background: #27C93F; }
+
+  .mock-quiz {
+    background: rgba(46,196,182,0.08);
+    border: 1px solid rgba(46,196,182,0.2);
+    border-radius: 1rem; padding: 1.5rem;
+  }
+  .mock-quiz-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--adult); margin-bottom: 0.5rem; }
+  .mock-quiz-q { font-size: 0.88rem; font-weight: 500; margin-bottom: 1.2rem; line-height: 1.5; }
+  .mock-choices { display: flex; flex-direction: column; gap: 0.6rem; }
+  .mock-choice {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.6rem; padding: 0.6rem 1rem;
+    font-size: 0.8rem; cursor: pointer; transition: all 0.2s;
+  }
+  .mock-choice:hover { border-color: var(--adult); background: rgba(46,196,182,0.1); }
+  .mock-choice.correct { border-color: #27C93F; background: rgba(39,201,63,0.1); color: #27C93F; }
+  .mock-choice.wrong { border-color: #FF5F56; background: rgba(255,95,86,0.1); color: #FF5F56; }
+
+  .progress-bar {
+    height: 4px; background: rgba(255,255,255,0.1);
+    border-radius: 2px; margin-top: 1.5rem;
+  }
+  .progress-fill {
+    height: 100%; width: 65%; background: linear-gradient(90deg, var(--adult), #7EE8E0);
+    border-radius: 2px;
+  }
+  .mock-meta {
+    display: flex; justify-content: space-between;
+    font-size: 0.72rem; color: var(--muted); margin-top: 0.5rem;
+  }
+
+  /* ─── LEADERBOARD ─── */
+  .lb-section { max-width: 1100px; margin: 0 auto; }
+  .lb-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+  .lb-tabs { display: flex; gap: 0.5rem; }
+  .lb-tab {
+    padding: 0.5rem 1.2rem; border-radius: 2rem; font-size: 0.82rem;
+    font-weight: 600; cursor: pointer; border: 1px solid var(--border);
+    background: transparent; color: var(--muted); transition: all 0.2s;
+  }
+  .lb-tab.active-teen { background: rgba(255,92,122,0.15); border-color: var(--teen); color: var(--teen); }
+  .lb-tab.active-adult { background: rgba(46,196,182,0.15); border-color: var(--adult); color: var(--adult); }
+  .lb-tab.active-senior { background: rgba(123,104,238,0.15); border-color: var(--senior); color: var(--senior); }
+
+  .podium { display: flex; align-items: flex-end; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+  .podium-item { text-align: center; }
+  .podium-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin: 0 auto 0.5rem;
+    border: 2px solid;
+  }
+  .p1 .podium-avatar { border-color: var(--gold); background: rgba(212,168,57,0.15); width: 64px; height: 64px; font-size: 1.6rem; }
+  .p2 .podium-avatar { border-color: #C0C0C0; background: rgba(192,192,192,0.1); }
+  .p3 .podium-avatar { border-color: #CD7F32; background: rgba(205,127,50,0.1); }
+  .podium-name { font-size: 0.82rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .podium-pts { font-size: 0.72rem; color: var(--muted); }
+  .podium-block { border-radius: 0.5rem 0.5rem 0 0; }
+  .p1 .podium-block { background: rgba(212,168,57,0.2); height: 70px; width: 80px; }
+  .p2 .podium-block { background: rgba(192,192,192,0.1); height: 50px; width: 70px; }
+  .p3 .podium-block { background: rgba(205,127,50,0.1); height: 35px; width: 70px; }
+
+  .lb-rows { display: flex; flex-direction: column; gap: 0.6rem; }
+  .lb-row {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 0.8rem; padding: 0.8rem 1.2rem;
+    font-size: 0.88rem; transition: border-color 0.2s;
+  }
+  .lb-row:hover { border-color: rgba(212,168,57,0.3); }
+  .lb-rank { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--muted); width: 24px; text-align: center; }
+  .lb-user-avatar { font-size: 1.1rem; }
+  .lb-name { flex: 1; font-weight: 500; }
+  .lb-zone-tag {
+    font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 1rem;
+    font-weight: 600; letter-spacing: 0.05em;
+  }
+  .lb-pts { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--gold); }
+
+  .reward-banner {
+    margin-top: 1.5rem;
+    background: linear-gradient(135deg, rgba(212,168,57,0.12), rgba(240,201,90,0.06));
+    border: 1px solid rgba(212,168,57,0.3);
+    border-radius: 1rem; padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.88rem;
+  }
+  .reward-icon { font-size: 1.8rem; }
+  .reward-text strong { display: block; color: var(--gold); margin-bottom: 0.2rem; }
+  .reward-text span { color: var(--muted); font-size: 0.82rem; }
+
+  /* ─── QUIZ DEMO ─── */
+  .demo-section { max-width: 800px; margin: 0 auto; text-align: center; }
+  .quiz-container {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem; padding: 2.5rem;
+    margin-top: 3rem; text-align: left;
+  }
+  .quiz-zone-selector {
+    display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap;
+  }
+  .qzone-btn {
+    padding: 0.45rem 1rem; border-radius: 2rem; font-size: 0.82rem;
+    font-weight: 600; cursor: pointer; border: 1px solid; transition: all 0.2s;
+  }
+  .qzone-btn[data-zone="teen"] { color: var(--teen); border-color: rgba(255,92,122,0.4); }
+  .qzone-btn[data-zone="teen"].active, .qzone-btn[data-zone="teen"]:hover { background: rgba(255,92,122,0.15); }
+  .qzone-btn[data-zone="adult"] { color: var(--adult); border-color: rgba(46,196,182,0.4); }
+  .qzone-btn[data-zone="adult"].active, .qzone-btn[data-zone="adult"]:hover { background: rgba(46,196,182,0.15); }
+  .qzone-btn[data-zone="senior"] { color: var(--senior); border-color: rgba(123,104,238,0.4); }
+  .qzone-btn[data-zone="senior"].active, .qzone-btn[data-zone="senior"]:hover { background: rgba(123,104,238,0.15); }
+
+  #quiz-display { min-height: 220px; }
+  .quiz-q-text {
+    font-size: 1.05rem; font-weight: 500; line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+  .quiz-opt {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.8rem; padding: 0.9rem 1.2rem;
+    font-size: 0.9rem; cursor: pointer;
+    transition: all 0.2s; text-align: left;
+    color: var(--white);
+  }
+  .quiz-opt:hover:not(:disabled) { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.25); }
+  .quiz-opt.correct { border-color: #27C93F; background: rgba(39,201,63,0.12); color: #7EF5A0; }
+  .quiz-opt.wrong { border-color: #FF5F56; background: rgba(255,95,86,0.12); color: #FF9A94; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-feedback {
+    margin-top: 1.2rem; padding: 1rem 1.2rem;
+    border-radius: 0.8rem; font-size: 0.88rem; line-height: 1.6;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: rgba(39,201,63,0.1); border: 1px solid rgba(39,201,63,0.3); color: #7EF5A0; }
+  .quiz-feedback.wrong { background: rgba(255,95,86,0.1); border: 1px solid rgba(255,95,86,0.3); color: #FF9A94; }
+  #next-btn {
+    margin-top: 1.2rem; padding: 0.7rem 1.8rem; border-radius: 2rem;
+    background: var(--gold); color: var(--deep); font-weight: 700;
+    border: none; cursor: pointer; font-size: 0.9rem;
+    display: none; transition: all 0.2s;
+  }
+  #next-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .quiz-score {
+    text-align: right; font-size: 0.82rem; color: var(--muted);
+    margin-top: 1rem;
+  }
+  .quiz-score span { color: var(--gold); font-weight: 700; font-family: 'Syne', sans-serif; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+    font-size: 0.82rem; color: var(--muted);
+  }
+  footer .logo { font-size: 1rem; }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-note { font-size: 0.75rem; }
+  .singpass-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    padding: 0.4rem 0.9rem; border-radius: 0.5rem; font-size: 0.78rem;
+  }
+  .singpass-badge::before { content: '🔐'; }
+
+  /* ─── TEEN GAME ─── */
+  .teen-game-section { max-width: 900px; margin: 0 auto; }
+  .teen-game-section .section-sub { margin: 0 auto 3rem; text-align: center; }
+  .game-tabs { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+  .game-tab {
+    padding: 0.5rem 1.3rem; border-radius: 2rem; font-size: 0.85rem;
+    font-weight: 600; cursor: pointer; border: 1px solid rgba(255,92,122,0.35);
+    background: transparent; color: var(--teen); transition: all 0.2s;
+  }
+  .game-tab.active, .game-tab:hover { background: rgba(255,92,122,0.15); }
+
+  .game-box {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,92,122,0.25);
+    border-radius: 1.5rem; padding: 2rem;
+    min-height: 340px;
+  }
+  .game-title {
+    font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700;
+    color: var(--teen); margin-bottom: 0.4rem;
+  }
+  .game-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+
+  /* DM Detector game */
+  .dm-screen {
+    background: #1a1a2e; border-radius: 1rem; padding: 1.2rem;
+    border: 1px solid rgba(255,255,255,0.08); margin-bottom: 1rem;
+  }
+  .dm-header {
+    display: flex; align-items: center; gap: 0.7rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.8rem; margin-bottom: 0.8rem;
+  }
+  .dm-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    background: rgba(255,255,255,0.08);
+  }
+  .dm-sender { font-size: 0.9rem; font-weight: 600; }
+  .dm-verified { font-size: 0.7rem; color: var(--muted); }
+  .dm-bubble {
+    background: rgba(255,255,255,0.05); border-radius: 0.8rem;
+    padding: 0.8rem 1rem; font-size: 0.88rem; line-height: 1.55;
+  }
+  .dm-actions { display: flex; gap: 0.8rem; }
+  .dm-btn {
+    flex: 1; padding: 0.65rem; border-radius: 0.7rem; font-weight: 700;
+    font-size: 0.85rem; cursor: pointer; border: none; transition: all 0.2s;
+  }
+  .dm-btn.safe { background: rgba(39,201,63,0.15); color: #7EF5A0; border: 1px solid rgba(39,201,63,0.3); }
+  .dm-btn.safe:hover { background: rgba(39,201,63,0.25); }
+  .dm-btn.scam { background: rgba(255,95,86,0.15); color: #FF9A94; border: 1px solid rgba(255,95,86,0.3); }
+  .dm-btn.scam:hover { background: rgba(255,95,86,0.25); }
+  .dm-result {
+    margin-top: 0.8rem; padding: 0.8rem 1rem; border-radius: 0.7rem;
+    font-size: 0.85rem; line-height: 1.5; display: none;
+  }
+  .dm-result.show { display: block; }
+  .dm-result.correct { background: rgba(39,201,63,0.1); border: 1px solid rgba(39,201,63,0.3); color: #7EF5A0; }
+  .dm-result.wrong { background: rgba(255,95,86,0.1); border: 1px solid rgba(255,95,86,0.3); color: #FF9A94; }
+  .dm-score-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+  .dm-score { font-family: 'Syne', sans-serif; font-size: 0.9rem; color: var(--muted); }
+  .dm-score span { color: var(--teen); font-weight: 800; }
+  .dm-next {
+    padding: 0.5rem 1.2rem; border-radius: 2rem; background: var(--teen);
+    color: white; border: none; font-weight: 700; font-size: 0.82rem;
+    cursor: pointer; display: none; transition: all 0.2s;
+  }
+  .dm-next:hover { opacity: 0.85; }
+
+  /* Link Trap game */
+  .link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .link-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.8rem; padding: 0.9rem 1rem; cursor: pointer;
+    font-size: 0.82rem; line-height: 1.4; transition: all 0.2s;
+    font-family: monospace; color: var(--muted); word-break: break-all;
+  }
+  .link-card:hover { background: rgba(255,255,255,0.08); }
+  .link-card.real { border-color: rgba(39,201,63,0.5); background: rgba(39,201,63,0.08); color: #7EF5A0; }
+  .link-card.fake { border-color: rgba(255,95,86,0.5); background: rgba(255,95,86,0.08); color: #FF9A94; }
+  .link-card.missed { border-color: rgba(255,200,0,0.5); background: rgba(255,200,0,0.08); color: #FFD700; }
+  .link-instructions { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .link-feedback { margin-top: 0.8rem; font-size: 0.85rem; color: var(--muted); min-height: 1.5rem; }
+  .link-score-row { display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; }
+
+  /* Spin Wheel game */
+  .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+  #scam-wheel {
+    border-radius: 50%; border: 4px solid var(--teen);
+    box-shadow: 0 0 30px rgba(255,92,122,0.3);
+    transition: transform 3s cubic-bezier(0.17,0.67,0.12,0.99);
+  }
+  .wheel-spin-btn {
+    padding: 0.7rem 2rem; border-radius: 2rem; background: var(--teen);
+    color: white; border: none; font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .wheel-spin-btn:hover { opacity: 0.85; transform: scale(1.05); }
+  .wheel-result-box {
+    background: rgba(255,92,122,0.1); border: 1px solid rgba(255,92,122,0.3);
+    border-radius: 0.8rem; padding: 0.8rem 1.2rem; font-size: 0.85rem;
+    line-height: 1.5; text-align: center; min-height: 48px;
+    color: var(--white);
+  }
+
+  /* ─── SENIOR VIDEOS ─── */
+  .senior-videos-section { max-width: 1000px; margin: 0 auto; }
+  .senior-videos-section .section-sub { max-width: 560px; }
+  .videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .video-card {
+    background: var(--card-bg); border: 1px solid rgba(123,104,238,0.25);
+    border-radius: 1.2rem; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .video-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(123,104,238,0.2); }
+  .video-thumb {
+    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+    background: #0d0d1a;
+  }
+  .video-thumb iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border: none;
+  }
+  .video-info { padding: 1.2rem; }
+  .video-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--senior); background: rgba(123,104,238,0.15);
+    padding: 0.2rem 0.6rem; border-radius: 1rem; margin-bottom: 0.5rem;
+  }
+  .video-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.3; }
+  .video-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+  .video-duration {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-size: 0.75rem; color: var(--muted); margin-top: 0.6rem;
+  }
+  .senior-tip {
+    margin-top: 2rem;
+    background: rgba(123,104,238,0.08); border: 1px solid rgba(123,104,238,0.25);
+    border-radius: 1rem; padding: 1.2rem 1.5rem;
+    display: flex; align-items: flex-start; gap: 1rem; font-size: 0.88rem;
+  }
+  .senior-tip-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .senior-tip strong { color: var(--senior); display: block; margin-bottom: 0.2rem; }
+  .senior-tip span { color: var(--muted); }
+
+  /* animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .how-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .lb-header { flex-direction: column; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+    .stats-bar { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-shield"></div>
+    ScamGuard <span>SG</span>
+  </div>
+  <ul>
+    <li><a href="#zones">Learning Zones</a></li>
+    <li><a href="#teen-game">Teen Game</a></li>
+    <li><a href="#senior-videos">Senior Videos</a></li>
+    <li><a href="#demo">Try a Quiz</a></li>
+    <li><a href="#leaderboard">Leaderboard</a></li>
+    <li><a href="#demo" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇸🇬 Singapore's #1 Scam Awareness Platform</div>
+    <h1>Stay Smart.<br><span class="highlight">Outsmart Scams.</span></h1>
+    <p>An age-personalised, gamified learning platform built for every Singaporean — from teens to seniors — powered by real SPF case data.</p>
+    <div class="hero-actions">
+      <a href="#demo" class="btn-primary">🎮 Try a Free Quiz</a>
+      <a href="#zones" class="btn-secondary">Explore Zones →</a>
+    </div>
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-num">46,563</div>
+        <div class="stat-label">Scam Cases in 2023</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$651M</div>
+        <div class="stat-label">Total Losses (SGD)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Learning Zones</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$500</div>
+        <div class="stat-label">Monthly Grab Voucher</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONES -->
+<section id="zones">
+  <div class="zones-header">
+    <div class="section-label">Learning Zones</div>
+    <h2 class="section-title">Content tailored to your age</h2>
+    <p class="section-sub">Every zone is designed with age-appropriate formats, content, and learning styles — verified through your Singpass login.</p>
+  </div>
+  <div class="zones-grid">
+    <!-- Teen -->
+    <div class="zone-card teen">
+      <div class="zone-glow"></div>
+      <div class="zone-icon">🎮</div>
+      <div class="zone-age">Ages 13 – 19</div>
+      <h3>Teenage Zone</h3>
+      <p>Navigate cartoon scenarios involving fake DMs, phishing links, and social media impersonation. Earn points for every correct decision.</p>
+      <ul class="zone-features">
+        <li>Cartoon mini-games with real scam scenarios</li>
+        <li>Detect fake social media DMs & phishing</li>
+        <li>Points system with daily streaks</li>
+        <li>Monthly leaderboard competition</li>
+      </ul>
+      <a href="#demo" class="zone-btn" onclick="setZone('teen')">Play Now →</a>
+    </div>
+
+    <!-- Adult -->
+    <div class="zone-card adult">
+      <div class="zone-glow"></div>
+      <div class="zone-icon">💼</div>
+      <div class="zone-age">Ages 20 – 59</div>
+      <h3>Adult Zone</h3>
+      <p>Scenario-based quizzes replicating real-world job scams, investment fraud SMS, and parcel delivery cons — based on confirmed SPF cases.</p>
+      <ul class="zone-features">
+        <li>Real SPF-verified scam scenarios</li>
+        <li>Investment fraud & SMS phishing quizzes</li>
+        <li>Instant feedback with detailed explanations</li>
+        <li>One attempt per quiz daily (anti-abuse)</li>
+      </ul>
+      <a href="#demo" class="zone-btn" onclick="setZone('adult')">Start Quiz →</a>
+    </div>
+
+    <!-- Senior -->
+    <div class="zone-card senior">
+      <div class="zone-glow"></div>
+      <div class="zone-icon">🎧</div>
+      <div class="zone-age">Ages 60+</div>
+      <h3>Senior Zone</h3>
+      <p>Story-based units with large text and full audio narration. Invite a family member to complete modules together for extra support.</p>
+      <ul class="zone-features">
+        <li>Audio-guided story modules</li>
+        <li>Large text & simplified navigation</li>
+        <li>High-contrast accessible design</li>
+        <li>Invite a family member to learn together</li>
+      </ul>
+      <a href="#demo" class="zone-btn" onclick="setZone('senior')">Listen & Learn →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEEN MINI GAMES -->
+<section id="teen-game" style="padding:6rem 2rem; border-top:1px solid var(--border);">
+  <div class="teen-game-section">
+    <div style="text-align:center; margin-bottom:0.8rem;">
+      <div class="section-label">🎮 Teenage Zone — Mini Games</div>
+      <h2 class="section-title">Can you spot the scam?</h2>
+      <p class="section-sub">Three fun games to sharpen your scam-spotting skills. Play, learn, and earn points!</p>
+    </div>
+    <div class="game-tabs">
+      <button class="game-tab active" onclick="showGame('dm')">📱 DM Detector</button>
+      <button class="game-tab" onclick="showGame('link')">🔗 Link Trap</button>
+      <button class="game-tab" onclick="showGame('wheel')">🎡 Scam Roulette</button>
+    </div>
+
+    <!-- GAME 1: DM Detector -->
+    <div class="game-box" id="game-dm">
+      <div class="game-title">📱 DM Detector</div>
+      <div class="game-desc">Read the DM below. Is it a scam or is it safe? Tap your answer!</div>
+      <div class="dm-screen">
+        <div class="dm-header">
+          <div class="dm-avatar" id="dm-avatar">🌟</div>
+          <div>
+            <div class="dm-sender" id="dm-sender">@officialGrabSG</div>
+            <div class="dm-verified" id="dm-verified">Instagram · Verified-looking account</div>
+          </div>
+        </div>
+        <div class="dm-bubble" id="dm-bubble">Loading message...</div>
+      </div>
+      <div class="dm-actions">
+        <button class="dm-btn safe" onclick="dmAnswer('safe')">✅ Safe Message</button>
+        <button class="dm-btn scam" onclick="dmAnswer('scam')">🚨 It's a Scam!</button>
+      </div>
+      <div class="dm-result" id="dm-result"></div>
+      <div class="dm-score-row">
+        <div class="dm-score">Score: <span id="dm-score">0</span> pts &nbsp;|&nbsp; Round <span id="dm-round">1</span>/5</div>
+        <button class="dm-next" id="dm-next" onclick="dmNext()">Next DM →</button>
+      </div>
+    </div>
+
+    <!-- GAME 2: Link Trap -->
+    <div class="game-box" id="game-link" style="display:none;">
+      <div class="game-title">🔗 Link Trap</div>
+      <div class="game-desc">One of these links is REAL. The others are fake phishing traps. Can you spot the genuine one?</div>
+      <div class="link-instructions" id="link-instr">👆 Tap the REAL (safe) link below:</div>
+      <div class="link-grid" id="link-grid"></div>
+      <div class="link-feedback" id="link-feedback"></div>
+      <div class="link-score-row">
+        <div class="dm-score">Score: <span id="link-score">0</span> pts &nbsp;|&nbsp; Round <span id="link-round">1</span>/4</div>
+        <button class="dm-next" id="link-next" onclick="linkNext()" style="display:none;">Next Round →</button>
+      </div>
+    </div>
+
+    <!-- GAME 3: Scam Roulette -->
+    <div class="game-box" id="game-wheel" style="display:none;">
+      <div class="game-title">🎡 Scam Roulette</div>
+      <div class="game-desc">Spin the wheel to land on a scam type. Read the tip and earn your knowledge points!</div>
+      <div class="wheel-wrap">
+        <canvas id="scam-wheel" width="260" height="260"></canvas>
+        <div class="wheel-result-box" id="wheel-result">Spin the wheel to reveal a scam type! 🎯</div>
+        <button class="wheel-spin-btn" id="wheel-spin-btn" onclick="spinWheel()">🎡 Spin!</button>
+        <div class="dm-score" style="margin-top:0.5rem;">Spins: <span id="wheel-spins" style="color:var(--teen);font-weight:800;">0</span> &nbsp;|&nbsp; Points: <span id="wheel-pts" style="color:var(--teen);font-weight:800;">0</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SENIOR VIDEOS -->
+<section id="senior-videos" style="padding:6rem 2rem; background:rgba(123,104,238,0.04); border-top:1px solid rgba(123,104,238,0.15); border-bottom:1px solid rgba(123,104,238,0.15);">
+  <div class="senior-videos-section">
+    <div class="section-label">🎧 Senior Zone — Scam Awareness Videos</div>
+    <h2 class="section-title">Watch & Stay Protected</h2>
+    <p class="section-sub">Simple, clear videos from Singapore's official agencies — helping seniors recognise and avoid common scams.</p>
+
+    <div class="videos-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/Eo4pBfzxK8g" title="SPF Scam Alert" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Government Impersonation</div>
+          <div class="video-title">Beware of Government Official Impersonation Scams</div>
+          <div class="video-desc">Learn how scammers pretend to be police officers or government officials to steal your savings.</div>
+          <div class="video-duration">🕐 2 min &nbsp;·&nbsp; Singapore Police Force</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/Y_Elr9ok07c" title="Phone Scam Awareness" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Phone Scams</div>
+          <div class="video-title">Don't Fall for Phone Scams — Spot the Red Flags</div>
+          <div class="video-desc">A step-by-step guide on how to identify suspicious phone calls and what to do when you receive one.</div>
+          <div class="video-duration">🕐 3 min &nbsp;·&nbsp; Cyber Security Agency SG</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/TkBPH3H5f2E" title="Love Scam Awareness" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Love Scams</div>
+          <div class="video-title">Romance & Love Scams — Protect Your Heart & Wallet</div>
+          <div class="video-desc">Seniors are often targeted by love scammers online. This video explains the warning signs to watch out for.</div>
+          <div class="video-duration">🕐 4 min &nbsp;·&nbsp; ScamAlert SG</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="senior-tip">
+      <div class="senior-tip-icon">💡</div>
+      <div>
+        <strong>Tip for Seniors</strong>
+        <span>Watch these videos with a family member if possible. If you suspect a scam, call the <strong>ScamShield Helpline at 1799</strong> or the <strong>Singapore Police Force at 1800-255-0000</strong>. Never transfer money to anyone you haven't met in person.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="how-grid">
+      <div>
+        <div class="section-label">How It Works</div>
+        <h2 class="section-title">Simple, safe, and personalised</h2>
+        <p class="section-sub">ScamGuard SG uses Singpass to verify your age and route you to the right zone — no manual input needed.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Login with Singpass</h4>
+              <p>Your age is verified automatically. You're routed to the correct learning zone — no forms, no hassle.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Complete Interactive Modules</h4>
+              <p>Each zone has daily quizzes and scenarios. One attempt per quiz per day — keeping it fair and focused.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Earn Points & Climb the Leaderboard</h4>
+              <p>Points accumulate on the monthly leaderboard. Top performer in each zone wins a $500 Grab voucher.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Stay Updated</h4>
+              <p>Scam content is refreshed quarterly using the latest SPF and CSA data, so you're always learning the newest threats.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOCK SCREEN -->
+      <div class="mock-screen">
+        <div class="mock-bar">
+          <div class="mock-dot"></div>
+          <div class="mock-dot"></div>
+          <div class="mock-dot"></div>
+        </div>
+        <div class="mock-quiz">
+          <div class="mock-quiz-label">Adult Zone · SMS Phishing</div>
+          <div class="mock-quiz-q">You receive an SMS: "Your POSB account has been locked. Click here to verify: bit.ly/posb-secure9". What should you do?</div>
+          <div class="mock-choices">
+            <div class="mock-choice wrong">Click the link immediately to unlock</div>
+            <div class="mock-choice correct">✓ Call POSB directly using the official number</div>
+            <div class="mock-choice">Ignore and delete the message</div>
+          </div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <div class="mock-meta"><span>Question 3 of 5</span><span>🏆 240 pts</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO QUIZ -->
+<section id="demo">
+  <div class="demo-section">
+    <div class="section-label">Try It Now</div>
+    <h2 class="section-title">Test your scam awareness</h2>
+    <p class="section-sub" style="margin: 0 auto;">Choose your zone and take a sample quiz. No login required for the demo.</p>
+
+    <div class="quiz-container">
+      <div class="quiz-zone-selector">
+        <button class="qzone-btn active" data-zone="teen" onclick="setZone('teen')">🎮 Teenage</button>
+        <button class="qzone-btn" data-zone="adult" onclick="setZone('adult')">💼 Adult</button>
+        <button class="qzone-btn" data-zone="senior" onclick="setZone('senior')">🎧 Senior</button>
+      </div>
+
+      <div id="quiz-display">
+        <div class="quiz-q-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback"></div>
+        <button id="next-btn" onclick="nextQuestion()">Next Question →</button>
+        <div class="quiz-score">Score: <span id="q-score">0</span> pts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard">
+  <div class="lb-section">
+    <div class="lb-header">
+      <div>
+        <div class="section-label">Monthly Leaderboard</div>
+        <h2 class="section-title">Top scam defenders</h2>
+      </div>
+      <div class="lb-tabs">
+        <button class="lb-tab active-teen" onclick="switchLb('teen', this)">Teenage</button>
+        <button class="lb-tab" onclick="switchLb('adult', this)">Adult</button>
+        <button class="lb-tab" onclick="switchLb('senior', this)">Senior</button>
+      </div>
+    </div>
+
+    <div class="podium">
+      <div class="podium-item p2">
+        <div class="podium-avatar">🦸</div>
+        <div class="podium-name">Priya T.</div>
+        <div class="podium-pts">1,840 pts</div>
+        <div class="podium-block"></div>
+      </div>
+      <div class="podium-item p1">
+        <div class="podium-avatar">🥇</div>
+        <div class="podium-name">Ahmad R.</div>
+        <div class="podium-pts">2,150 pts</div>
+        <div class="podium-block"></div>
+      </div>
+      <div class="podium-item p3">
+        <div class="podium-avatar">🛡️</div>
+        <div class="podium-name">Li Wei K.</div>
+        <div class="podium-pts">1,620 pts</div>
+        <div class="podium-block"></div>
+      </div>
+    </div>
+
+    <div class="lb-rows" id="lb-rows">
+      <div class="lb-row">
+        <div class="lb-rank">4</div>
+        <div class="lb-user-avatar">😎</div>
+        <div class="lb-name">Siti N.</div>
+        <div class="lb-zone-tag" style="background:rgba(255,92,122,0.15);color:var(--teen)">Teen</div>
+        <div class="lb-pts">1,410 pts</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">5</div>
+        <div class="lb-user-avatar">🧠</div>
+        <div class="lb-name">Raj S.</div>
+        <div class="lb-zone-tag" style="background:rgba(255,92,122,0.15);color:var(--teen)">Teen</div>
+        <div class="lb-pts">1,280 pts</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">6</div>
+        <div class="lb-user-avatar">🔍</div>
+        <div class="lb-name">Mei Lin C.</div>
+        <div class="lb-zone-tag" style="background:rgba(255,92,122,0.15);color:var(--teen)">Teen</div>
+        <div class="lb-pts">1,100 pts</div>
+      </div>
+    </div>
+
+    <div class="reward-banner">
+      <div class="reward-icon">🎁</div>
+      <div class="reward-text">
+        <strong>Monthly Prize: $500 Grab Voucher</strong>
+        <span>Top scorer in each zone wins at the end of every month. Verified Singpass accounts only. Reset 1 Apr 2026.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">
+    <div class="logo-shield"></div>
+    ScamGuard <span>SG</span>
+  </div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Privacy (PDPA)</a>
+    <a href="#">Report a Scam</a>
+    <a href="#">Accessibility</a>
+    <a href="https://www.scamalert.sg" target="_blank">ScamAlert.sg</a>
+    <a href="https://www.csa.gov.sg" target="_blank">CSA Singapore</a>
+  </div>
+  <div>
+    <div class="singpass-badge">Verified with Singpass</div>
+    <div class="footer-note" style="margin-top:0.5rem">Content sourced from SPF & CSA · Updated Q1 2026</div>
+  </div>
+</footer>
+
+<script>
+  const quizData = {
+    teen: [
+      {
+        q: "You get an Instagram DM from a famous influencer: 'You've won an iPhone 16! Click this link to claim it NOW before it expires!' 👀 What do you do?",
+        opts: ["Click the link — it looks legit!", "DM back asking for more details", "Ignore and report the account as a scam", "Share it with friends so they can win too"],
+        correct: 2,
+        feedback: "✓ Correct! Giveaway scams are super common on social media. Real brands never DM random people claiming they've won prizes. Always report suspicious accounts."
+      },
+      {
+        q: "Your Snapchat friend asks: 'Can you buy a $50 Grab gift card for me? I'll PayLah you back right away, I'm locked out of my account.' What should you do?",
+        opts: ["Buy the gift card — it's your friend!", "Ask your friend to call you first to verify", "Send the $50 via PayLah instead", "Just buy half the amount to be safe"],
+        correct: 1,
+        feedback: "✓ Correct! Friend impersonation scams are very common. Always verify by calling your friend directly. If their account was hacked, a real friend will appreciate the call."
+      },
+      {
+        q: "A TikTok ad says: 'Make $500/day just by liking videos from home! No experience needed. DM us now!' This is most likely a:",
+        opts: ["Real part-time job opportunity", "Job scam — legitimate jobs don't promise guaranteed income this way", "Government scheme", "Grab delivery side gig"],
+        correct: 1,
+        feedback: "✓ Correct! Job scams target teens with promises of easy money. Legitimate employers never guarantee fixed daily earnings for simple tasks like 'liking videos'."
+      }
+    ],
+    adult: [
+      {
+        q: "You receive an SMS: 'Your OCBC account will be suspended. Log in immediately at ocbc-secure-verify.com to prevent closure.' What do you do?",
+        opts: ["Click the link and log in quickly", "Call OCBC at 1800-363-3333 (official number) to verify", "Reply to the SMS asking for more info", "Forward to your family group chat for advice"],
+        correct: 1,
+        feedback: "✓ Correct! This is a classic phishing SMS. Banks NEVER ask you to click links via SMS. Always call the official number on the back of your bank card or the bank's website."
+      },
+      {
+        q: "A stranger on WhatsApp says you've been selected for an investment opportunity returning 30% monthly. They show screenshots of other 'investors' withdrawing profits. You should:",
+        opts: ["Invest a small amount first to test it", "Join a trial to see the returns", "Recognise this as a likely investment scam and block/report them", "Ask for their ACRA registration details"],
+        correct: 2,
+        feedback: "✓ Correct! Guaranteed high returns are a massive red flag. These are almost always investment scams. Legitimate investments are regulated by MAS and never promise fixed monthly returns."
+      },
+      {
+        q: "You apply for a job online and are hired immediately via WhatsApp with no interview. They ask for your bank details to 'process your salary'. What should you do?",
+        opts: ["Provide your details — you need the job", "Ask your bank if it's safe to share details", "Refuse — this is likely a money mule recruitment scam", "Only share your account number, not your PIN"],
+        correct: 2,
+        feedback: "✓ Correct! Legitimate employers conduct proper interviews and use official HR systems for payroll. Sharing your bank details with unknown parties could make you a money mule — a criminal offence."
+      }
+    ],
+    senior: [
+      {
+        q: "You receive a phone call. The caller says: 'I am from the police. Your bank account is linked to a crime. You must transfer your savings to a 'safe government account' immediately or you will be arrested.' What should you do?",
+        opts: ["Transfer the money to be safe", "Ask for the officer's badge number and transfer later", "Hang up and call SPF at 1800-255-0000 to verify", "Transfer only half your savings"],
+        correct: 2,
+        feedback: "✓ Correct! This is a government official impersonation scam. The Singapore Police Force (SPF) will NEVER ask you to transfer money over the phone. Hang up and call SPF directly."
+      },
+      {
+        q: "Someone knocks on your door claiming to be from the Housing Board. They say your flat has a plumbing issue and they need to enter to fix it. They ask for a $200 'access fee'. What do you do?",
+        opts: ["Pay the fee and let them in", "Ask a family member first, then decide", "Refuse, close the door, and call HDB at 1800-225-5432 to verify", "Let them in but don't pay yet"],
+        correct: 2,
+        feedback: "✓ Correct! HDB officers carry official identification and never charge access fees. Always verify by calling HDB directly before allowing anyone into your home."
+      },
+      {
+        q: "You receive a message saying you've won a lucky draw prize from a supermarket. To claim your prize, you must first pay $50 in processing fees via PayNow. You should:",
+        opts: ["Pay the $50 to claim your prize", "Ask a family member to pay on your behalf", "Recognise this as a prize scam and ignore/report it", "Only pay if the prize is worth more than $50"],
+        correct: 2,
+        feedback: "✓ Correct! Legitimate prize draws NEVER require you to pay fees to claim your winnings. This is a classic advance fee scam. Inform SPF or ScamAlert.sg."
+      }
+    ]
+  };
+
+  let currentZone = 'teen';
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function setZone(zone) {
+    currentZone = zone;
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    document.querySelectorAll('.qzone-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.qzone-btn[data-zone="${zone}"]`).classList.add('active');
+    renderQuestion();
+    document.getElementById('q-score').textContent = 0;
+  }
+
+  function renderQuestion() {
+    const data = quizData[currentZone];
+    if (currentQ >= data.length) {
+      document.getElementById('quiz-display').innerHTML = `
+        <div style="text-align:center;padding:2rem 0">
+          <div style="font-size:3rem;margin-bottom:1rem">🎉</div>
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.5rem;margin-bottom:0.5rem">Quiz Complete!</h3>
+          <p style="color:var(--muted);margin-bottom:1.5rem">You scored <strong style="color:var(--gold)">${score} points</strong> in the ${currentZone.charAt(0).toUpperCase()+currentZone.slice(1)} Zone.</p>
+          <button class="btn-primary" onclick="setZone('${currentZone}')" style="cursor:pointer">Try Again →</button>
+        </div>
+      `;
+      return;
+    }
+
+    const q = data[currentQ];
+    answered = false;
+    document.getElementById('q-text').textContent = q.q;
+    const opts = document.getElementById('q-options');
+    opts.innerHTML = q.opts.map((o, i) =>
+      `<button class="quiz-opt" onclick="answer(${i})">${o}</button>`
+    ).join('');
+    const fb = document.getElementById('q-feedback');
+    fb.className = 'quiz-feedback';
+    fb.textContent = '';
+    document.getElementById('next-btn').style.display = 'none';
+  }
+
+  function answer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = quizData[currentZone][currentQ];
+    const opts = document.querySelectorAll('.quiz-opt');
+    opts.forEach((o, i) => {
+      o.disabled = true;
+      if (i === q.correct) o.classList.add('correct');
+      else if (i === idx && idx !== q.correct) o.classList.add('wrong');
+    });
+    const fb = document.getElementById('q-feedback');
+    fb.className = 'quiz-feedback show ' + (idx === q.correct ? 'correct' : 'wrong');
+    if (idx === q.correct) {
+      fb.textContent = q.feedback;
+      score += 100;
+      document.getElementById('q-score').textContent = score;
+    } else {
+      fb.textContent = '✗ Not quite. ' + q.feedback;
+    }
+    document.getElementById('next-btn').style.display = 'inline-block';
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    renderQuestion();
+  }
+
+  // Leaderboard zone switch
+  const lbData = {
+    teen: [
+      { rank:4, avatar:'😎', name:'Siti N.', pts:'1,410' },
+      { rank:5, avatar:'🧠', name:'Raj S.', pts:'1,280' },
+      { rank:6, avatar:'🔍', name:'Mei Lin C.', pts:'1,100' }
+    ],
+    adult: [
+      { rank:4, avatar:'👩‍💼', name:'Diana L.', pts:'1,550' },
+      { rank:5, avatar:'👨‍💻', name:'Kumar R.', pts:'1,340' },
+      { rank:6, avatar:'🔐', name:'Fatimah A.', pts:'1,200' }
+    ],
+    senior: [
+      { rank:4, avatar:'👴', name:'Ah Kow T.', pts:'980' },
+      { rank:5, avatar:'👵', name:'Mdm Lim', pts:'860' },
+      { rank:6, avatar:'🧓', name:'Uncle Muthu', pts:'740' }
+    ]
+  };
+  const lbColors = { teen: 'var(--teen)', adult: 'var(--adult)', senior: 'var(--senior)' };
+  const lbBgs = { teen: 'rgba(255,92,122,0.15)', adult: 'rgba(46,196,182,0.15)', senior: 'rgba(123,104,238,0.15)' };
+
+  function switchLb(zone, btn) {
+    document.querySelectorAll('.lb-tab').forEach(t => t.className = 'lb-tab');
+    btn.className = `lb-tab active-${zone}`;
+    const rows = document.getElementById('lb-rows');
+    rows.innerHTML = lbData[zone].map(r => `
+      <div class="lb-row">
+        <div class="lb-rank">${r.rank}</div>
+        <div class="lb-user-avatar">${r.avatar}</div>
+        <div class="lb-name">${r.name}</div>
+        <div class="lb-zone-tag" style="background:${lbBgs[zone]};color:${lbColors[zone]}">${zone.charAt(0).toUpperCase()+zone.slice(1)}</div>
+        <div class="lb-pts">${r.pts} pts</div>
+      </div>
+    `).join('');
+  }
+
+  // Zone card click
+  document.querySelectorAll('.zone-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const zone = btn.closest('.zone-card').classList[1];
+      setZone(zone);
+      document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Init
+  setZone('teen');
+</script>
+</body>
+</html>
